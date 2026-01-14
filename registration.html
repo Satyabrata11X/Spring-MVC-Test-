@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+
+<body>
+
+<div class="form-container">
+
+    <h1>Registration Form</h1>
+
+    <!-- IMPORTANT: th:object name MUST match controller -->
+    <form th:action="@{/register}"
+          method="post"
+          th:object="${registrationForm}">
+
+        <!-- First Name -->
+        <label for="firstName">First Name</label>
+        <input type="text" id="firstName" th:field="*{firstName}">
+        <span class="error"
+              th:if="${#fields.hasErrors('firstName')}"
+              th:errors="*{firstName}"></span>
+
+        <!-- Last Name -->
+        <label for="lastName">Last Name</label>
+        <input type="text" id="lastName" th:field="*{lastName}">
+        <span class="error"
+              th:if="${#fields.hasErrors('lastName')}"
+              th:errors="*{lastName}"></span>
+
+        <!-- Country -->
+        <label for="country">Country</label>
+        <select id="country" th:field="*{country}">
+            <option value="">-- Select Country --</option>
+            <option value="india">India</option>
+            <option value="usa">USA</option>
+            <option value="uk">UK</option>
+            <option value="canada">Canada</option>
+        </select>
+        <span class="error"
+              th:if="${#fields.hasErrors('country')}"
+              th:errors="*{country}"></span>
+
+        <!-- Date of Birth -->
+        <label for="dob">Date of Birth</label>
+        <input type="date" id="dob" th:field="*{dob}">
+        <span class="error"
+              th:if="${#fields.hasErrors('dob')}"
+              th:errors="*{dob}"></span>
+
+        <!-- Email -->
+        <label for="email">Email</label>
+        <input type="email" id="email" th:field="*{email}">
+        <span class="error"
+              th:if="${#fields.hasErrors('email')}"
+              th:errors="*{email}"></span>
+
+        <!-- Submit -->
+        <button type="submit">Register</button>
+
+    </form>
+
+    <a th:href="@{/}">← Back to Home</a>
+
+</div>
+
+</body>
+</html>
